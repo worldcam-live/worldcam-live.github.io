@@ -446,8 +446,8 @@ HEAD = """<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://api.open-meteo.com">
-<link rel="stylesheet" href="../assets/style.css?v=20261209a">
-<link rel="stylesheet" href="../assets/city.css?v=20261209a">
+<link rel="stylesheet" href="../assets/style.css?v=20261209b">
+<link rel="stylesheet" href="../assets/city.css?v=20261209b">
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
@@ -697,7 +697,7 @@ def build_city(city):
 
 {FOOT}
 <script>window.CITY = {json.dumps({"slug": slug, "name": city["name"], "spot": city["spot"], "lat": city["lat"], "lon": city["lon"], "tz": city["tz"]}, ensure_ascii=False)};</script>
-<script src="../assets/city.js?v=20261209a"></script>
+<script src="../assets/city.js?v=20261209b"></script>
 </body>
 </html>
 """
