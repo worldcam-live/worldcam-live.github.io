@@ -99,7 +99,7 @@ window.CAMERA_DATA = [
     note: '신주쿠 대가드(오가드) 교차로의 차량·보행 흐름을 보여줍니다.'
   },
   {
-    id: 'jp-dotonbori', yt: 'K-ibJs5xuuw', name: '오사카 도톤보리', en: 'Dotonbori, Osaka',
+    id: 'jp-dotonbori', yt: '7ls-RzfPWKU', name: '오사카 도톤보리', en: 'Dotonbori, Osaka',
     city: '오사카', country: '일본', cc: 'JP', countryEn: 'Osaka, Japan', flag: '🇯🇵', region: 'asia',
     cat: 'street', src: 'creator', provider: 'RVJJP (라지칼 비디오 조키)',
     lat: 34.6687, lon: 135.5013, tz: 'Asia/Tokyo',
@@ -197,7 +197,7 @@ window.CAMERA_DATA = [
     note: '후쿠오카 최대 번화가 텐진 1초메 교차로. 쇼핑·식당가의 실시간 혼잡도를 확인할 수 있습니다.'
   },
   {
-    id: 'jp-fukuoka-tenjin-north', yt: '0OFvn1DebVY', name: '후쿠오카 텐진키타 · 하카타항', en: 'Tenjin North & Hakata Port, Fukuoka',
+    id: 'jp-fukuoka-tenjin-north', yt: 'lpuU3IY0DWk', name: '후쿠오카 텐진키타 · 하카타항', en: 'Tenjin North & Hakata Port, Fukuoka',
     city: '후쿠오카', country: '일본', cc: 'JP', countryEn: 'Fukuoka, Kyushu', flag: '🇯🇵', region: 'asia',
     cat: 'street', src: 'local', provider: '뉴가이아 그룹(공식)',
     lat: 33.5932, lon: 130.4007, tz: 'Asia/Tokyo',

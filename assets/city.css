@@ -138,3 +138,6 @@ tbody th{font-weight:600;white-space:nowrap;color:var(--txt)}
 .cc-body small{font-size:11.5px;color:var(--txt-3)}
 .cc-temp{font-size:12.5px;color:var(--txt-2);font-variant-numeric:tabular-nums}
 .cc-go{color:var(--accent);font-size:16px}
+
+/* 클릭 후 썸네일 숨김([hidden] 이 display:block 에 먹히지 않는 문제 방지) */
+.cam-thumb[hidden]{display:none !important}

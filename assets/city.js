@@ -100,7 +100,7 @@
     var notes = [];
 
     $('#outfit-emoji').textContent = b.emoji;
-    $('#outfit-text').innerHTML = '지금 <b>' + fmt(t, '°') + '</b> — ' + esc(b.short) + '이 좋겠습니다.';
+    $('#outfit-text').innerHTML = '지금 <b>' + fmt(t, '°') + '</b> — 추천 옷차림은 ' + esc(b.short) + '입니다.';
     if (RAIN.indexOf(code) >= 0) notes.push('지금 비가 내리고 있습니다. 우산이나 방수 겉옷을 챙기세요.');
     else if (SNOW.indexOf(code) >= 0) notes.push('지금 눈이 내리고 있습니다. 미끄러지지 않는 신발이 필요합니다.');
     if ((cur.precipitation || 0) > 0 && RAIN.indexOf(code) < 0) notes.push('약한 비가 감지되었습니다. 얇은 우비를 챙기면 좋습니다.');
