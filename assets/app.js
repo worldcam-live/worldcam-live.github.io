@@ -635,6 +635,9 @@
       try { document.execCommand('copy'); done(); } catch (e) { /* 무시 */ }
       document.body.removeChild(ta);
     }
+
+    // 도시 페이지에서 /#terms 로 들어오면 약관 모달을 바로 연다.
+    if (location.hash === '#terms' || location.hash === '#terms-modal') openModal('#terms-modal');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

@@ -7,12 +7,14 @@
 <meta name="description" content="42개국 주요 관광지·도로·해변·스키장의 공식 라이브 카메라와 그 장소의 실시간 기온·날씨·풍속·현지 시각을 한 화면에서 비교합니다. 국가별로 골라 볼 수 있고, 영상은 공식 YouTube 임베드(youtube-nocookie)로만 표시합니다.">
 <meta name="theme-color" content="#0b1220">
 <meta property="og:title" content="월드캠 웨더 — 세계 라이브 캠과 현지 날씨">
-<meta property="og:description" content="42개국 151곳 실시간 라이브 카메라·공식 링크 + 현지 날씨(기온·날씨·풍속·현지 시각) 비교">
+<meta property="og:description" content="42개국 152곳 실시간 라이브 카메라·공식 링크 + 현지 날씨(기온·날씨·풍속·현지 시각) 비교. 도쿄·오사카·파리·뉴욕 등 인기 도시 20곳은 날씨·옷차림까지 따로 정리했습니다.">
+<meta property="og:url" content="https://worldcam-live.github.io/">
+<link rel="canonical" href="https://worldcam-live.github.io/">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://api.open-meteo.com">
-<link rel="stylesheet" href="assets/style.css?v=20261120r">
+<link rel="stylesheet" href="assets/style.css?v=20261209a">
 </head>
 <body>
 <a class="skip" href="#grid">본문으로 바로가기</a>
@@ -42,8 +44,38 @@
 
 <section class="hero wrap">
   <h1>지금, 세계 어디의 날씨는 어떤가요?</h1>
-  <p class="lead">아시아·유럽·아메리카·오세아니아 <b>42개국</b>(라이브 임베드 141곳 + 공식 링크 10곳)의 관광지 거리·도로·해변·스키장 <b>공식 라이브 카메라</b>와 그 장소의 <b>현지 실시간 날씨</b>를 나란히 비교하세요. 아래 <b>국가별 보기</b>에서 나라를 고르면 그 나라 카메라만 모아 봅니다. 임베드가 막힌 공공 CCTV는 공식 페이지로 바로 연결합니다.</p>
+  <p class="lead">아시아·유럽·아메리카·오세아니아 <b>42개국</b>(라이브 임베드 142곳 + 공식 링크 10곳)의 관광지 거리·도로·해변·스키장 <b>공식 라이브 카메라</b>와 그 장소의 <b>현지 실시간 날씨</b>를 나란히 비교하세요. 아래 <b>국가별 보기</b>에서 나라를 고르면 그 나라 카메라만 모아 봅니다. 임베드가 막힌 공공 CCTV는 공식 페이지로 바로 연결합니다.</p>
   <div class="hero-stats" id="hero-stats"></div>
+</section>
+
+<!-- 인기 도시 20곳: 도시별 날씨·옷차림 페이지 (/city/{slug}.html) -->
+<section class="wrap dest-dir" id="dest" aria-label="인기 도시 20곳">
+  <div class="dd-head">
+    <h2>인기 도시 20곳 <span class="dd-sub">도시별 라이브 캠 · 현재 날씨 · 옷차림</span></h2>
+    <a class="dd-all" href="/city/">전체 보기 →</a>
+  </div>
+  <div class="dest-grid">
+    <a class="dest-card" href="/city/tokyo.html">🇯🇵 <b>도쿄</b><span>시부야</span></a>
+    <a class="dest-card" href="/city/osaka.html">🇯🇵 <b>오사카</b><span>도톤보리</span></a>
+    <a class="dest-card" href="/city/fukuoka.html">🇯🇵 <b>후쿠오카</b><span>텐진</span></a>
+    <a class="dest-card" href="/city/sapporo.html">🇯🇵 <b>삿포로</b><span>다누키코지</span></a>
+    <a class="dest-card" href="/city/kyoto.html">🇯🇵 <b>교토</b><span>기온</span></a>
+    <a class="dest-card" href="/city/okinawa.html">🇯🇵 <b>오키나와</b><span>나하</span></a>
+    <a class="dest-card" href="/city/kanazawa.html">🇯🇵 <b>가나자와</b><span>겐로쿠엔</span></a>
+    <a class="dest-card" href="/city/taipei.html">🇹🇼 <b>타이베이</b><span>샹산</span></a>
+    <a class="dest-card" href="/city/hongkong.html">🇭🇰 <b>홍콩</b><span>침사추이</span></a>
+    <a class="dest-card" href="/city/danang.html">🇻🇳 <b>다낭</b><span>한강</span></a>
+    <a class="dest-card" href="/city/nhatrang.html">🇻🇳 <b>나트랑</b><span>해변</span></a>
+    <a class="dest-card" href="/city/bangkok.html">🇹🇭 <b>방콕</b><span>수쿰빗</span></a>
+    <a class="dest-card" href="/city/singapore.html">🇸🇬 <b>싱가포르</b><span>마리나베이</span></a>
+    <a class="dest-card" href="/city/cebu.html">🇵🇭 <b>세부</b><span>모알보알</span></a>
+    <a class="dest-card" href="/city/bali.html">🇮🇩 <b>발리</b><span>짐바란</span></a>
+    <a class="dest-card" href="/city/paris.html">🇫🇷 <b>파리</b><span>에펠탑</span></a>
+    <a class="dest-card" href="/city/london.html">🇬🇧 <b>런던</b><span>브리지</span></a>
+    <a class="dest-card" href="/city/rome.html">🇮🇹 <b>로마</b><span>베네치아</span></a>
+    <a class="dest-card" href="/city/newyork.html">🇺🇸 <b>뉴욕</b><span>타임스퀘어</span></a>
+    <a class="dest-card" href="/city/losangeles.html">🇺🇸 <b>LA</b><span>할리우드</span></a>
+  </div>
 </section>
 
 <div class="wrap toolbar" id="toolbar">
@@ -108,6 +140,8 @@
     <p class="foot-top"><strong>월드캠 웨더</strong> · 세계 라이브 캠과 현지 날씨 비교 (프로토타입)</p>
     <p>날씨 데이터 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · 영상은 각 제공 채널의 YouTube 임베드 · 지도 좌표는 카메라가 향한 장소 기준입니다.</p>
     <p class="foot-links">
+      <a href="/city/">도시 20곳 라이브 캠</a>
+      <span aria-hidden="true">·</span>
       <button type="button" class="link-btn" data-open-terms>이용약관 · 영상 권리 안내</button>
       <span aria-hidden="true">·</span>
       <button type="button" class="link-btn" data-open-report>카메라 제보</button>
@@ -239,6 +273,6 @@
 </div>
 
 <script src="assets/cameras.js?v=20261120e"></script>
-<script src="assets/app.js?v=20261120q"></script>
+<script src="assets/app.js?v=20261209b"></script>
 </body>
 </html>

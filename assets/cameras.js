@@ -301,6 +301,14 @@ window.CAMERA_DATA = [
     note: '은각사에서 남선사로 이어지는 철학의 길. 계절 풍경과 산책로 날씨를 확인할 수 있습니다.'
   },
   {
+    id: 'jp-kanazawa-kenrokuen', yt: 'ZpzNv_hNxPE', name: '가나자와 겐로쿠엔', en: 'Kenrokuen Garden, Kanazawa',
+    city: '가나자와', country: '일본', cc: 'JP', countryEn: 'Kanazawa, Ishikawa', flag: '🇯🇵', region: 'asia',
+    cat: 'nature', src: 'broadcaster', provider: 'テレビ金沢NEWS(공식)',
+    lat: 36.5622, lon: 136.6626, tz: 'Asia/Tokyo',
+    tags: ['가나자와', 'kanazawa', '겐로쿠엔', 'kenrokuen', '兼六園', '가나자와성', 'kanazawa castle', '이시카와', 'ishikawa', '호쿠리쿠', 'hokuriku', '일본', 'japan'],
+    note: '가나자와 겐로쿠엔 정원을 담는 지역 방송국(テレビ金沢) 공식 라이브입니다. 눈이 쌓인 겨울 정원과 계절 풍경을 확인할 수 있습니다.'
+  },
+  {
     id: 'jp-nagoya-hisaya', yt: 'TJsy_Z7wgPs', name: '나고야 히사야오도리 공원', en: 'Hisaya Odori Park, Nagoya',
     city: '나고야', country: '일본', cc: 'JP', countryEn: 'Nagoya, Aichi', flag: '🇯🇵', region: 'asia',
     cat: 'street', src: 'local', provider: '트리니티 라이브',

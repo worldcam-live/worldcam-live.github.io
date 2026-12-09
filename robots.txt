@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://worldcam-live.github.io/sitemap.xml

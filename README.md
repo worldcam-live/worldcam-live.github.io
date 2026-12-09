@@ -52,3 +52,29 @@
 ```bash
 python3 -m http.server 8000
 ```
+
+## 도시별 페이지 (`/city/{slug}.html`) — 2026-12-09 추가
+
+검색 유입·수익화를 위해 인기 여행지 20곳에 개별 SEO 페이지를 두었습니다.
+
+| 경로 | 내용 |
+|---|---|
+| `/city/{slug}.html` | 도쿄·오사카·후쿠오카·삿포로·교토·오키나와·가나자와·타이베이·홍콩·다낭·나트랑·방콕·싱가포르·세부·발리·파리·런던·로마·뉴욕·LA |
+| `/city/` | 20곳 목록(내부 링크 허브) |
+| `/sitemap.xml`, `/robots.txt` | 검색엔진 제출용. robots.txt 에 Sitemap 줄 포함 |
+
+각 도시 페이지 구성: 고유 title·description·OG·JSON-LD(WebPage + BreadcrumbList) · 현재 날씨(Open-Meteo, 체감·풍속·습도·오늘 최고/최저·현지 시각) · 기온대별 옷차림(현재 기온 구간 자동 강조) · 해당 도시 라이브 캠(공식 임베드, 썸네일 클릭 시 재생) · 2025년 월별 평균 기온·강수표 · 여행 팁 · 준비물 카드 1칸(쿠팡 검색 링크 + 대가성 문구).
+
+생성은 로컬 스크립트로 합니다(사이트 동작에는 필요 없음).
+
+```bash
+python3 tools/fetch_climate.py     # climate.json (Open-Meteo 재분석 2025년 월평균)
+python3 tools/build_cities.py      # city/*.html + sitemap.xml + robots.txt
+```
+
+새 도시를 추가할 때는 `tools/build_cities.py` 의 `CITIES` 에 항목(슬러그·좌표·시간대·카메라 id·문구)을 넣고 다시 실행합니다. 카메라는 `assets/cameras.js` 의 id 를 그대로 참조합니다.
+
+### 준비물 카드(제휴) 메모
+
+- 카드는 도시당 **1칸**만 두고, 현재 기온 구간에 맞춰 검색어와 링크가 바뀝니다(`assets/city.js` 의 `BANDS`).
+- 링크는 실존하는 쿠팡 검색 주소(`https://www.coupang.com/np/search?q=...`)입니다. **파트너스 추적 링크(`link.coupang.com/a/…`)로 바꾸려면** 쿠팡 파트너스에서 해당 검색/상품 링크를 만든 뒤 `BANDS[].keyword` 옆에 `link` 값을 넣고 `build_cities.py` 의 `aff_block`/`city.js` 가 그 값을 쓰도록 바꾸면 됩니다. 지어낸 단축 URL 은 쓰지 않습니다.
