@@ -15,8 +15,35 @@ import html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://worldcam-live.github.io"
-TODAY = "2026-12-09"
+TODAY = "2026-12-10"
+ASSET_V = "20261210a"
+asset_v = ASSET_V
 BUILD_MONTH = 12
+
+# 세시간전(3hoursahead.com) 여행 제휴 링크 — 2026-12-10 발급 (AID 167982)
+# slug: (아고다 숙소 링크 ID, 클룩 액티비티 링크 ID, 액티비티 이름, 액티비티 설명)
+BOOK = {
+    "tokyo": ("1049148", "1049265", "도쿄에서 꼭 가봐야 할 곳", "클룩 도쿄 여행 가이드와 인기 액티비티"),
+    "osaka": ("1049143", "1049267", "오사카 주유패스", "관광지 무료입장과 교통이 묶인 패스"),
+    "fukuoka": ("1049159", "1049271", "후쿠오카 투어리스트 시티 패스", "후쿠오카 관광지·교통 할인 패스"),
+    "sapporo": ("1049172", "1049273", "삿포로 투어 모음", "삿포로 출발 당일 투어와 버스 투어"),
+    "kyoto": ("1049184", "1049276", "교토 타워 입장권", "교토 시내를 한눈에 보는 전망대"),
+    "okinawa": ("1049189", "1049281", "츄라우미 수족관 입장권", "오키나와 대표 수족관 입장권"),
+    "kanazawa": ("1042798", "1049284", "가나자와 출발 시라카와고·다카야마 투어", "가나자와에서 출발하는 버스 당일 투어"),
+    "taipei": ("1049203", "1049289", "타이베이 101 전망대 티켓", "타이베이 101 전망대 입장권"),
+    "hongkong": ("1049209", "1049290", "홍콩 피크트램 & 스카이 테라스 428", "빅토리아피크 전망대 왕복 티켓"),
+    "danang": ("1049215", "1049294", "다낭 바나힐 입장권", "케이블카와 테마파크가 포함된 입장권"),
+    "nhatrang": ("1049225", "1049297", "빈원더스 나트랑 입장권", "나트랑 빈원더스 테마파크 입장권"),
+    "bangkok": ("1049231", "1049303", "방콕 왕궁 & 왓 프라깨우 투어", "왕궁과 새벽 사원을 도는 가이드 투어"),
+    "singapore": ("1049235", "1049307", "가든스 바이 더 베이 입장권", "플라워돔·클라우드포레스트 입장권"),
+    "cebu": ("1049237", "1049311", "세부 오슬롭 고래상어 스노클링", "오슬롭 고래상어 체험 투어"),
+    "bali": ("1049241", "1049315", "클룩 발리 패스", "발리 주요 명소를 묶은 패스"),
+    "paris": ("1049244", "1049317", "파리 에펠탑 입장권", "에펠탑 전망대 입장권"),
+    "london": ("1049249", "1049322", "런던 패스", "런던 명소 90여 곳을 묶은 패스"),
+    "rome": ("1049251", "1049324", "로마 콜로세움 가이드 투어", "콜로세움·포로 로마노 가이드 투어"),
+    "newyork": ("1049254", "1049327", "뉴욕시티패스", "뉴욕 명소 100여 곳을 묶은 패스"),
+    "losangeles": ("1049261", "1049331", "LA GO 올인클루시브 패스", "LA 명소 30여 곳을 묶은 패스"),
+}
 
 # ─────────────────────────── 카메라 데이터 로드 ───────────────────────────
 def load_cams():
@@ -446,8 +473,8 @@ HEAD = """<!DOCTYPE html>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://api.open-meteo.com">
-<link rel="stylesheet" href="../assets/style.css?v=20261209b">
-<link rel="stylesheet" href="../assets/city.css?v=20261209b">
+<link rel="stylesheet" href="../assets/style.css?v={asset_v}">
+<link rel="stylesheet" href="../assets/city.css?v={asset_v}">
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
@@ -542,10 +569,43 @@ def aff_block(city):
     r = CLIM[city["slug"]][BUILD_MONTH - 1]
     return f"""    <aside class="aff-card" aria-label="기온별 준비물">
       <p class="aff-eyebrow">기온에 맞춘 준비물</p>
-      <p class="aff-rec" id="aff-rec">{BUILD_MONTH}월 {city['name']}은 낮 최고 <b>{r['tmax']:g}°</b>, 아침 <b>{r['tmin']:g}°</b> 안팍입니다. <b>{b['short']}</b>이 어울리는 구간입니다.</p>
+      <p class="aff-rec" id="aff-rec">{BUILD_MONTH}월 {city['name']}{josa_neun(city['name'])} 낮 최고 <b>{r['tmax']:g}°</b>, 아침 <b>{r['tmin']:g}°</b> 안팍입니다. <b>{b['short']}</b>이 어울리는 구간입니다.</p>
       <a class="aff-btn" id="aff-link" href="{url}" target="_blank" rel="sponsored nofollow noopener">{kw} 검색 ↗</a>
       <p class="aff-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </aside>"""
+
+
+def josa_neun(word):
+    """받침 유무에 따라 '은'/'는' 선택"""
+    w = (word or "").strip()
+    if not w:
+        return "은"
+    last = w[-1]
+    o = ord(last)
+    if 0xAC00 <= o <= 0xD7A3:
+        return "은" if (o - 0xAC00) % 28 else "는"
+    return "은"
+
+
+def book_block(city):
+    """세시간전 제휴 — 도시별 숙소·액티비티 예약 카드"""
+    hotel_cid, act_cid, act_name, act_desc = BOOK[city["slug"]]
+    name = city["name"]
+    return f"""    <h2>{esc(name)} 숙소·액티비티 예약</h2>
+    <p class="body-copy">지금 확인한 날씨와 인파를 기준으로 숙소를 정하거나, 현지 투어·입장권을 미리 잡아 둘 수 있습니다. 아래 두 링크 모두 제휴 링크이고, 예약이 이뤄지면 이 사이트가 일정 수수료를 받습니다. 결제 금액은 달라지지 않습니다.</p>
+    <div class="book-grid">
+      <a class="book-card" href="https://3ha.in/r/{hotel_cid}" target="_blank" rel="sponsored noopener">
+        <span class="book-tag">숙소</span>
+        <b>{esc(name)} 호텔 최저가 비교</b>
+        <span>아고다에서 날짜별 요금과 후기를 함께 봅니다.</span>
+      </a>
+      <a class="book-card" href="https://3ha.in/r/{act_cid}" target="_blank" rel="sponsored noopener">
+        <span class="book-tag">액티비티</span>
+        <b>{esc(act_name)}</b>
+        <span>{esc(act_desc)}</span>
+      </a>
+    </div>
+    <p class="aff-note">이 페이지에는 제휴 마케팅 활동의 일환으로 수수료를 제공받는 링크가 포함되어 있습니다. 숙소·투어 예약과 결제는 아고다·클룩에서 이뤄집니다.</p>"""
 
 
 def quote_kr(s):
@@ -598,7 +658,7 @@ def build_city(city):
     )
     cam_html = "\n".join(cam_card(c, city, i == 0) for i, c in enumerate(cams))
 
-    body = f"""{HEAD.format(title=city['title'], desc=city['desc'], base=BASE, path=path, ogimg=ogimg, jsonld=jsonld)}
+    body = f"""{HEAD.format(title=city['title'], desc=city['desc'], base=BASE, path=path, ogimg=ogimg, jsonld=jsonld, asset_v=ASSET_V)}
 <main class="wrap city-main">
   <nav class="crumbs" aria-label="위치">
     <a href="/">월드캠 웨더</a> <span aria-hidden="true">›</span>
@@ -684,6 +744,10 @@ def build_city(city):
 {tips}    </div>
   </section>
 
+  <section class="section" id="book">
+{book_block(city)}
+  </section>
+
   <section class="section" id="gear">
 {aff_block(city)}
   </section>
@@ -697,7 +761,7 @@ def build_city(city):
 
 {FOOT}
 <script>window.CITY = {json.dumps({"slug": slug, "name": city["name"], "spot": city["spot"], "lat": city["lat"], "lon": city["lon"], "tz": city["tz"]}, ensure_ascii=False)};</script>
-<script src="../assets/city.js?v=20261209b"></script>
+<script src="../assets/city.js?v={asset_v}"></script>
 </body>
 </html>
 """
@@ -728,7 +792,7 @@ def build_index():
                  "url": f"{BASE}/city/{c['slug']}.html"} for i, c in enumerate(CITIES)]},
         ],
     }, ensure_ascii=False)
-    body = f"""{HEAD.format(title="도시별 실시간 라이브 캠 20곳 · 날씨와 옷차림", desc=desc, base=BASE, path="/city/", ogimg="https://i.ytimg.com/vi/L6wO1-U2RTY/hqdefault.jpg", jsonld=jsonld)}
+    body = f"""{HEAD.format(title="도시별 실시간 라이브 캠 20곳 · 날씨와 옷차림", desc=desc, base=BASE, path="/city/", ogimg="https://i.ytimg.com/vi/L6wO1-U2RTY/hqdefault.jpg", jsonld=jsonld, asset_v=ASSET_V)}
 <main class="wrap city-main">
   <nav class="crumbs" aria-label="위치"><a href="/">월드캠 웨더</a> <span aria-hidden="true">›</span> <b>도시별 라이브 캠</b></nav>
   <section class="city-hero">
