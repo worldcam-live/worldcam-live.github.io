@@ -143,7 +143,8 @@ tbody th{font-weight:600;white-space:nowrap;color:var(--txt)}
 .cam-thumb[hidden]{display:none !important}
 
 /* ── 숙소·액티비티 예약(제휴) ── */
-.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 4px}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 4px}
+@media (max-width:880px){.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.book-grid{grid-template-columns:1fr}}
 .book-card{
   display:flex;flex-direction:column;gap:3px;padding:13px 14px;border-radius:13px;
