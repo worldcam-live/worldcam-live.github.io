@@ -214,7 +214,7 @@ button{font:inherit;color:inherit}
 
 /* 슬라이더 — 기온에 맞춘 준비물(쿠팡 파트너스) */
 .slider-gear{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;
+  display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin:16px 0 0;
   padding:11px 15px;border-radius:14px;border:1px solid rgba(251,73,0,.3);
   background:rgba(251,73,0,.06);transition:.16s ease;
 }
@@ -225,8 +225,8 @@ button{font:inherit;color:inherit}
   color:#b32f00;background:rgba(251,73,0,.13);padding:3px 8px;border-radius:6px;white-space:nowrap;
 }
 .slider-gear:hover .sg-range,.slider-gear:focus-visible .sg-range{background:rgba(255,255,255,.22);color:#fff}
-.slider-gear b{flex:1 1 auto;font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.4}
-.slider-gear .sg-arrow{font-size:14px;font-weight:900;line-height:1}
+.slider-gear b{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.4}
+.slider-gear .sg-arrow{flex:none;font-size:14px;font-weight:900;line-height:1}
 .slider-gear-fine{margin:8px 2px 0;font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--ink-3);line-height:1.6}
 
 /* 스펙트럼 */
@@ -384,7 +384,7 @@ button{font:inherit;color:inherit}
 /* 옷차림 표 — 지금 줄 바로 아래 1줄 준비물 액션 */
 .band-table tbody tr.band-gear th,.band-table tbody tr.band-gear td{border-top:0;padding:5px 10px 11px}
 .band-gear-link{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;
+  display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:9px 12px;border-radius:12px;
   border:1px solid rgba(251,73,0,.3);background:rgba(251,73,0,.07);transition:.16s ease;
 }
 .band-gear-link:hover{background:var(--orange);border-color:var(--orange);color:#fff}
@@ -394,8 +394,8 @@ button{font:inherit;color:inherit}
   background:var(--orange);color:#fff;border-radius:5px;padding:2px 6px;flex:none;
 }
 .band-gear-link:hover .bg-tag,.band-gear-link:focus-visible .bg-tag{background:#fff;color:var(--orange)}
-.band-gear-link b{font-size:12.5px;font-weight:900;letter-spacing:-.015em;line-height:1.4}
-.band-gear-link .bg-arrow{margin-left:auto;font-size:12px;font-weight:900;line-height:1}
+.band-gear-link b{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:900;letter-spacing:-.015em;line-height:1.4}
+.band-gear-link .bg-arrow{flex:none;margin-left:auto;font-size:12px;font-weight:900;line-height:1}
 .bg-note{display:block;margin-top:6px;font-family:var(--mono);font-size:9.5px;color:var(--ink-3);line-height:1.55}
 
 /* 모달 — 여행 동선 노트 */
