@@ -15,8 +15,8 @@ import html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://worldcam-live.github.io"
-TODAY = "2026-12-16"
-ASSET_V = "20261216a"
+TODAY = "2026-12-17"
+ASSET_V = "20261217a"
 asset_v = ASSET_V
 BUILD_MONTH = 12
 
@@ -479,12 +479,12 @@ HEAD = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, viewport-fit=cover">
-<title>{title} | 월드캠 웨더</title>
+<title>{title} | 날씨노트</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{base}{path}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="월드캠 웨더">
+<meta property="og:site_name" content="날씨노트">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{base}{path}">
@@ -494,12 +494,14 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{ogimg}">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#ece6d8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://api.open-meteo.com">
 <link rel="stylesheet" href="../assets/style.css?v={asset_v}">
 <link rel="stylesheet" href="../assets/city.css?v={asset_v}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/notebook-city.css?v={asset_v}">
 <script type="application/ld+json">{jsonld}</script>
 </head>
 <body>
@@ -507,7 +509,7 @@ HEAD = """<!DOCTYPE html>
   <div class="wrap top-inner">
     <a class="brand" href="/">
       <span class="brand-mark" aria-hidden="true">🌍</span>
-      <span class="brand-text"><strong>월드캠 웨더</strong><small>세계 라이브 캠 × 현지 날씨</small></span>
+      <span class="brand-text"><strong>날씨노트</strong><small>도시 라이브 캠 × 현지 날씨</small></span>
     </a>
     <nav class="head-links">
       <a href="/city/">도시 20곳</a>
@@ -519,7 +521,7 @@ HEAD = """<!DOCTYPE html>
 
 FOOT = """<footer class="foot">
   <div class="wrap">
-    <p class="foot-top"><strong>월드캠 웨더</strong> · 세계 라이브 캠과 현지 날씨 비교</p>
+    <p class="foot-top"><strong>날씨노트</strong> · 20개 도시 라이브 캠과 현지 날씨·옷차림</p>
     <p>날씨 데이터 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0) · 영상은 각 제공 채널의 YouTube 공식 임베드 · 임베드가 막힌 공공 CCTV는 공식 페이지로 연결합니다.</p>
     <p class="foot-links">
       <a href="/">전체 캠</a> <span aria-hidden="true">·</span>
@@ -661,7 +663,7 @@ def build_city(city):
                 "name": city["title"],
                 "description": city["desc"],
                 "inLanguage": "ko",
-                "isPartOf": {"@type": "WebSite", "name": "월드캠 웨더", "url": BASE + "/"},
+                "isPartOf": {"@type": "WebSite", "name": "날씨노트", "url": BASE + "/"},
                 "about": {"@type": "Place", "name": city["full"],
                           "address": {"@type": "PostalAddress", "addressCountry": city["country"]}},
                 "dateModified": TODAY,
@@ -670,7 +672,7 @@ def build_city(city):
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "월드캠 웨더", "item": BASE + "/"},
+                    {"@type": "ListItem", "position": 1, "name": "날씨노트", "item": BASE + "/"},
                     {"@type": "ListItem", "position": 2, "name": "도시별 라이브 캠", "item": BASE + "/city/"},
                     {"@type": "ListItem", "position": 3, "name": city["full"], "item": BASE + path},
                 ],
@@ -692,8 +694,8 @@ def build_city(city):
     body = f"""{HEAD.format(title=city['title'], desc=city['desc'], base=BASE, path=path, ogimg=ogimg, jsonld=jsonld, asset_v=ASSET_V)}
 <main class="wrap city-main">
   <nav class="crumbs" aria-label="위치">
-    <a href="/">월드캠 웨더</a> <span aria-hidden="true">›</span>
-    <a href="/city/">도시별 라이브 캠</a> <span aria-hidden="true">›</span>
+    <a href="/">날씨노트</a> <span aria-hidden="true">›</span>
+    <a href="/city/">도시 20곳</a> <span aria-hidden="true">›</span>
     <b>{esc(city['full'])}</b>
   </nav>
 
@@ -817,7 +819,7 @@ def build_index():
         "@graph": [
             {"@type": "CollectionPage", "url": BASE + "/city/", "name": "도시별 실시간 라이브 캠 20곳",
              "description": desc, "inLanguage": "ko",
-             "isPartOf": {"@type": "WebSite", "name": "월드캠 웨더", "url": BASE + "/"}},
+             "isPartOf": {"@type": "WebSite", "name": "날씨노트", "url": BASE + "/"}},
             {"@type": "ItemList", "numberOfItems": len(CITIES), "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": c["full"],
                  "url": f"{BASE}/city/{c['slug']}.html"} for i, c in enumerate(CITIES)]},
@@ -825,7 +827,7 @@ def build_index():
     }, ensure_ascii=False)
     body = f"""{HEAD.format(title="도시별 실시간 라이브 캠 20곳 · 날씨와 옷차림", desc=desc, base=BASE, path="/city/", ogimg="https://i.ytimg.com/vi/L6wO1-U2RTY/hqdefault.jpg", jsonld=jsonld, asset_v=ASSET_V)}
 <main class="wrap city-main">
-  <nav class="crumbs" aria-label="위치"><a href="/">월드캠 웨더</a> <span aria-hidden="true">›</span> <b>도시별 라이브 캠</b></nav>
+  <nav class="crumbs" aria-label="위치"><a href="/">날씨노트</a> <span aria-hidden="true">›</span> <b>도시 20곳</b></nav>
   <section class="city-hero">
     <p class="eyebrow">인기 여행지 20곳</p>
     <h1>도시별 실시간 라이브 캠과 현재 날씨</h1>
@@ -875,7 +877,7 @@ def main():
     written.append("/" + p)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(build_sitemap())
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n")
+        "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\nSitemap: " + BASE + "/sitemap-cities.xml\n")
     print(f"generated {len(written)} pages + sitemap.xml + robots.txt")
     for w in written:
         print(" ", w)

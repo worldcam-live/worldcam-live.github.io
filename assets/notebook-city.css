@@ -1,0 +1,108 @@
+/* 날씨노트 — 도시 상세 페이지(/city/{slug}.html) 라이트 테마
+ * 기존 style.css·city.css 의 다크 변수를 종이 톤으로 덮어써 /city/ 매거진과 같은 브랜드로 맞춘다.
+ * 마크업·링크·색인 구조는 건드리지 않는다.
+ */
+:root{
+  --bg:#ece6d8;
+  --bg-2:#f1ebdd;
+  --panel:#f8f4ea;
+  --panel-2:#fffdf7;
+  --line:rgba(22,19,14,.13);
+  --line-2:rgba(22,19,14,.26);
+  --txt:#16130e;
+  --txt-2:#4a443a;
+  --txt-3:#8b8374;
+  --accent:#fb4900;
+  --accent-2:#e54200;
+  --warm:#f0a03c;
+  --live:#17a45c;
+  --off:#c8452f;
+  --radius:18px;
+  --shadow:0 24px 48px -34px rgba(22,19,14,.45);
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(1100px 520px at 8% -10%,rgba(251,73,0,.07),transparent 62%),
+                   radial-gradient(900px 480px at 96% 0%,rgba(35,48,184,.05),transparent 60%);
+  background-attachment:fixed;
+}
+a{color:#b32f00}
+a:hover{color:var(--accent)}
+
+/* 헤더 */
+.top{background:rgba(236,230,216,.92);border-bottom:1px solid var(--line)}
+.brand-mark{filter:none}
+.brand-text strong{color:var(--txt);letter-spacing:-.045em}
+.brand-text small{color:var(--txt-3)}
+.head-links a{color:var(--ink-2, #4a443a)}
+.head-links a:hover{color:var(--accent)}
+.btn{border-color:var(--line-2);background:rgba(255,255,255,.55);color:var(--txt)}
+.btn:hover{background:#fffdf7}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+
+/* 히어로·현재 날씨 */
+.city-hero h1{font-size:clamp(26px,3.6vw,41px);letter-spacing:-.045em;line-height:1.2}
+.city-hero .lead{font-size:15.5px}
+.eyebrow{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase}
+.now-card{
+  border:1px solid var(--line);
+  background:linear-gradient(160deg,rgba(251,73,0,.09),rgba(255,255,255,.55) 60%,rgba(255,255,255,.35));
+  box-shadow:var(--shadow);
+}
+.now-temp{color:var(--txt)}
+.now-stamp{color:var(--txt-3)}
+
+/* 옷차림·표 */
+.outfit-now{background:rgba(22,19,14,.035);border-color:var(--line)}
+.outfit-line b{color:var(--accent)}
+.table-wrap{background:rgba(255,255,255,.45)}
+thead th{background:rgba(22,19,14,.055);color:var(--txt-2)}
+.band-table tbody tr.is-now,.climate-table tbody tr.is-now{background:rgba(251,73,0,.12)}
+.band-table tbody tr.is-now th,.climate-table tbody tr.is-now th{color:#b32f00}
+caption{color:var(--txt-3)}
+
+/* 라이브 캠 */
+.cam-card{background:var(--panel);border-color:var(--line)}
+.cam-thumb{background:#15110d}
+.cam-thumb .play>span{background:rgba(20,16,12,.6);border-color:rgba(255,255,255,.34);color:#fff}
+.cam-thumb:hover .play>span{background:var(--accent);color:#fff;border-color:transparent}
+.cam-thumb.is-ext{background:linear-gradient(135deg,#f6efe2,#e9e1d1)}
+.cam-thumb.is-ext span{color:var(--txt-2)}
+.cat-tag,.src-tag{background:rgba(20,16,12,.7);color:#f4efe2;border-color:rgba(255,255,255,.2)}
+.cam-sub{color:var(--txt-3)}
+
+/* 팁·제휴 */
+.tip{background:var(--panel);border-color:var(--line)}
+.tip h3{color:var(--accent)}
+.aff-card{border-color:rgba(251,73,0,.3);background:linear-gradient(135deg,rgba(251,73,0,.07),rgba(255,255,255,.55))}
+.aff-eyebrow{color:#b32f00}
+.aff-btn{background:var(--accent);color:#fff}
+.aff-btn:hover{filter:none;background:var(--accent-2)}
+.book-card{border-color:rgba(251,73,0,.26);background:linear-gradient(150deg,rgba(251,73,0,.055),rgba(255,255,255,.6))}
+.book-card:hover{border-color:var(--accent)}
+.book-tag{background:rgba(251,73,0,.13);color:#b32f00}
+.book-card>span:last-child{color:var(--txt-3)}
+
+/* 관련 도시·목록 */
+.rel-card{background:var(--panel);border-color:var(--line)}
+.rel-card:hover{background:#fffdf7;border-color:var(--line-2)}
+.city-card{background:var(--panel);border-color:var(--line)}
+.city-card:hover{background:#fffdf7;border-color:var(--line-2)}
+.cc-go{color:var(--accent)}
+.more-link a{color:#b32f00}
+
+/* 푸터 */
+.foot{border-top:1px solid var(--line);color:var(--txt-3)}
+.foot-top,.foot-top strong{color:var(--txt)}
+.foot a{color:var(--txt-2)}
+
+/* 모달(약관·제보) */
+.modal-backdrop{background:rgba(18,14,10,.62)}
+.modal-card{background:var(--paper,#ece6d8);background-image:none;border-color:var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.modal-card h3{color:#b32f00}
+.modal-x{background:rgba(255,255,255,.6);color:var(--txt);border-color:var(--line-2)}
+.modal-x:hover{background:#fff}
+.pm-player{background:#15110d}
+.pm-player .pm-fallback{color:var(--txt-2)}
