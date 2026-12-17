@@ -409,8 +409,10 @@ button{font:inherit;color:inherit}
 @media (max-width:620px){
   .wrap{width:min(1250px,100% - 32px)}
   .range-marks span:nth-child(4){display:none}
-  .bcard{min-height:180px}
-  .bcard-coldest{min-height:190px}
+  .bcard{min-height:170px}
+  .bcard-coldest,.bcard-dark{min-height:0;gap:10px}
+  .bcard-coldest{justify-content:flex-start}
+  .bcard-coldest b{margin:2px 0 4px}
   .city-grid{grid-template-columns:1fr}
   .bcard--paper{padding:24px 22px}
   .slider-card,.spectrum{padding:24px 22px}
