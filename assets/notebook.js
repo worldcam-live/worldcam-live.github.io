@@ -277,7 +277,7 @@
           '<div><dt>풍속</dt><dd id="m-wind">–</dd></div>' +
           '<div><dt>습도</dt><dd id="m-hum">–</dd></div>' +
           '<div><dt>현지 시각</dt><dd id="m-time">' + esc(clockIn(c.tz)) + '</dd></div>' +
-          '<div><dt>12월 평균</dt><dd>' + num(c.dec.mean, '°') + ' (최고 ' + num(c.dec.tmax, '°') + ')</dd></div>' +
+          '<div><dt>12월 평균</dt><dd title="12월 평균 최고 ' + num(c.dec.tmax, '°') + '">' + num(c.dec.mean, '°') + '</dd></div>' +
         '</dl>' +
       '</div>' +
       '<p class="now-stamp" id="m-stamp">Open-Meteo 실시간 · 기온은 ' + esc(c.spot) + ' 기준</p>';
