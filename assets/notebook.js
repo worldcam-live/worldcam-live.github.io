@@ -224,13 +224,47 @@
       frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + esc(cam.yt) +
         '?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1&origin=' + encodeURIComponent(location.origin) + '"' +
         ' title="' + esc(cam.name) + ' 라이브 캠" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
-        ' allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>';
+        ' allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe>' +
+        '<div class="cam-poster" id="cam-poster">' +
+          (poster ? '<img src="' + esc(poster) + '" alt="" aria-hidden="true">' : '') +
+          '<span class="cam-poster-badge"><b aria-hidden="true"></b>LIVE 캠 연결 중</span>' +
+          '<a class="cam-poster-link" href="' + esc(cam.url) + '" target="_blank" rel="noopener" hidden>원본 영상 보기 ↗</a>' +
+        '</div>';
+      watchPlayer(frame);
     }
     if (meta) {
       meta.innerHTML = esc(cam.provider || '제공 채널') + ' · ' + esc(cam.name) +
         (cam.url ? ' · <a href="' + esc(cam.url) + '" target="_blank" rel="noopener">원본 영상 ↗</a>' : '') +
         ' · 모든 영상은 공식 YouTube 임베드(youtube-nocookie)로만 재생합니다.';
     }
+  }
+
+  /* 유튜브 플레이어가 응답하면 포스터를 걷고, 응답이 없으면 원본 링크를 남긴다 */
+  function watchPlayer(frame) {
+    var posterEl = $('#cam-poster', frame);
+    var iframe = frame.querySelector('iframe');
+    if (!posterEl || !iframe) return;
+    var done = false;
+    function hide() {
+      if (done) return;
+      done = true;
+      posterEl.classList.add('is-hidden');
+      setTimeout(function () { if (posterEl.parentNode) posterEl.parentNode.removeChild(posterEl); }, 600);
+    }
+    function onMsg(e) {
+      if (e.source !== iframe.contentWindow) return;
+      hide();
+      window.removeEventListener('message', onMsg);
+    }
+    window.addEventListener('message', onMsg);
+    posterEl.addEventListener('click', hide);
+    setTimeout(function () {
+      if (done) return;
+      var link = $('.cam-poster-link', posterEl);
+      var badge = $('.cam-poster-badge', posterEl);
+      if (badge) badge.textContent = '영상이 안 보이면 원본으로';
+      if (link) link.hidden = false;
+    }, 7000);
   }
 
   function renderWeatherShell(c) {

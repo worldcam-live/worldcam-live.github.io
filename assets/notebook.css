@@ -323,6 +323,13 @@ button{font:inherit;color:inherit}
 .cam-frame{position:relative;aspect-ratio:16/9;background:#0d0a08;border-radius:18px;overflow:hidden;display:grid;place-items:center}
 .cam-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cam-frame .cam-fallback{padding:24px;text-align:center;color:#d9d1c1;font-size:13.5px;line-height:1.7}
+.cam-poster{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:#15110d;cursor:pointer;transition:opacity .45s ease}
+.cam-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.cam-poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,9,7,.25),rgba(12,9,7,.55))}
+.cam-poster-badge{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(12,9,7,.7);border:1px solid rgba(255,255,255,.24);color:#f6f1e4;border-radius:999px;padding:9px 16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase}
+.cam-poster-badge b{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:breathe 2.4s ease-in-out infinite}
+.cam-poster-link{position:absolute;z-index:3;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:12px;font-weight:700;text-decoration:underline}
+.cam-poster.is-hidden{opacity:0;pointer-events:none}
 .cam-frame .cam-fallback a{color:var(--orange-2);text-decoration:underline}
 .cam-chips{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:thin}
 .cam-chip{border:1px solid var(--line-2);background:var(--card-2);border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--ink-2);cursor:pointer;white-space:nowrap}
