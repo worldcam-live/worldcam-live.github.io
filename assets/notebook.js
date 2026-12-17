@@ -1,8 +1,8 @@
 /* 날씨노트 — /city/ 매거진 페이지 인터랙션
  * 1) 서울·도시별 실시간 시계  2) 기온 슬라이더 옷차림  3) 20개 도시 필터·정렬·검색
  * 4) 도시 상세 모달: 실제 라이브 캠(YouTube 공식 임베드) + Open-Meteo 실시간 기온
- *    + 1~12월 평균 기온 SVG 차트 + 기온대별 옷차림 표(현재 줄 강조)
- *    + 제휴 예약 카드(숙소·액티비티·투어/티켓·준비물) + 개별 도시 페이지 링크
+ *    + 1~12월 평균 기온 SVG 차트 + 기온대별 옷차림 표(현재 줄 강조, 지금 줄 아래 준비물 액션)
+ *    + 캠·현재 기온 옆 여행 동선 노트(숙소·액티비티·투어/티켓) + 고지·개별 도시 페이지 링크
  * 수치는 전부 window.NOTEBOOK(= 기존 배포 데이터)에서만 읽는다.
  */
 (function () {
@@ -34,6 +34,21 @@
     return BANDS[BANDS.length - 1];
   }
 
+  /* 기온대별 준비물 — 쿠팡 검색 링크(제휴). 검색어는 옷차림 표와 같은 기준표의 keyword를 그대로 쓴다. */
+  var GEAR_TEXT = {
+    28: '반팔티셔츠 · 린넨 · 반바지 특가 보기',
+    23: '반팔셔츠 · 면바지 여름옷 특가 보기',
+    20: '얇은가디건 · 긴팔티 특가 보기',
+    17: '맨투맨 · 얇은니트 특가 보기',
+    12: '자켓 · 기모바지 특가 보기',
+    9: '트렌치코트 · 점퍼 특가 보기',
+    5: '울코트 · 히트텍 · 기모바지 특가 보기',
+    '-99': '패딩 · 목도리 · 장갑 특가 보기'
+  };
+  var BAND_RANGE = { 28: '28° 이상', 23: '23~27°', 20: '20~22°', 17: '17~19°', 12: '12~16°', 9: '9~11°', 5: '5~8°', '-99': '4° 이하' };
+  function gearText(band) { return GEAR_TEXT[band.min] || (band.keyword + ' 특가 보기'); }
+  function coupang(kw) { return 'https://www.coupang.com/np/search?q=' + encodeURIComponent(kw); }
+
   /* ───────── 시계 ───────── */
   function clockIn(tz) {
     try {
@@ -56,6 +71,7 @@
     var input = $('#temp-slider');
     if (!input) return;
     var outT = $('#slider-temp'), outItems = $('#slider-items'), outNote = $('#slider-note');
+    var gearEl = $('#slider-gear'), gearLabel = $('#slider-gear-text'), gearRange = $('#slider-gear-range');
     function paint() {
       var v = Number(input.value);
       var b = bandFor(v);
@@ -63,6 +79,12 @@
       outItems.textContent = b.short;
       outNote.textContent = b.items;
       input.setAttribute('aria-valuetext', num(v, '도') + ', ' + b.short);
+      if (gearEl) {
+        gearEl.href = coupang(b.keyword);
+        gearEl.setAttribute('aria-label', num(v, '도') + ' 기준 ' + gearText(b) + ' — 쿠팡에서 열기');
+        if (gearLabel) gearLabel.textContent = gearText(b);
+        if (gearRange) gearRange.textContent = BAND_RANGE[b.min] || (b.min + '° 이상');
+      }
     }
     input.addEventListener('input', paint);
     paint();
@@ -138,6 +160,7 @@
     renderWeatherShell(city);
     renderChart(city);
     renderBands(city, city.dec.mean);
+    renderTrip(city);
     renderAffiliate(city);
     $$('.cam-chip', dlg).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === 0)); });
     if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
@@ -398,39 +421,54 @@
   /* ───────── 옷차림 표 ───────── */
   var BAND_LABEL = { 28: '28°C 이상', 23: '23~27°C', 20: '20~22°C', 17: '17~19°C', 12: '12~16°C', 9: '9~11°C', 5: '5~8°C', '-99': '4°C 이하' };
   function renderBands(c, temp) {
-    var b = bandFor(temp == null ? c.dec.mean : temp);
-    var html = '<table class="band-table"><caption>기상청 기준 기온대별 옷차림 · 지금 기온 ' + num(temp == null ? c.dec.mean : temp, '°') + ' 줄을 강조했습니다.</caption>' +
+    var tv = temp == null ? c.dec.mean : temp;
+    var b = bandFor(tv);
+    var html = '<table class="band-table"><caption>기상청 기준 기온대별 옷차림 · ' + esc(c.name) + ' 지금 ' + num(tv, '°') + ' 줄을 강조했습니다.</caption>' +
       '<thead><tr><th scope="col">기온</th><th scope="col">옷차림</th></tr></thead><tbody>';
     BANDS.forEach(function (band) {
-      html += '<tr data-band="' + band.min + '"' + (band.min === b.min ? ' class="is-now"' : '') + '><th scope="row">' +
+      var isNow = band.min === b.min;
+      html += '<tr data-band="' + band.min + '"' + (isNow ? ' class="is-now"' : '') + '><th scope="row">' +
         (BAND_LABEL[band.min] || (band.min + '°C 이상')) + '</th><td>' + esc(band.items) + '</td></tr>';
+      if (isNow) {
+        html += '<tr class="band-gear"><td colspan="2">' +
+          '<a class="band-gear-link" href="' + coupang(band.keyword) + '" target="_blank" rel="sponsored nofollow noopener"' +
+            ' aria-label="지금 ' + num(tv, '도') + ' ' + esc(c.name) + ' 기준 ' + esc(gearText(band)) + ' — 쿠팡에서 열기">' +
+            '<span class="bg-tag">쿠팡</span>' +
+            '<b>지금 ' + num(tv, '°') + ' — ' + esc(gearText(band)) + '</b>' +
+            '<span class="bg-arrow" aria-hidden="true">↗</span></a>' +
+          '<span class="bg-note">이 기온에 맞춘 준비물입니다. 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</span>' +
+          '</td></tr>';
+      }
     });
     html += '</tbody></table>';
     var el = $('#modal-outfit');
     if (el) el.innerHTML = html;
-    var gear = $('#modal-gear-text');
-    if (gear) gear.textContent = '지금 ' + num(temp == null ? c.dec.mean : temp, '°') + ' — ' + b.short + ' 준비물을 찾아보세요.';
-    var gl = $('#modal-gear-link');
-    if (gl) {
-      gl.href = 'https://www.coupang.com/np/search?q=' + encodeURIComponent(b.keyword);
-      gl.textContent = b.keyword + ' 검색 ↗';
-    }
   }
 
-  /* ───────── 제휴 카드 ───────── */
-  function renderAffiliate(c) {
+  /* ──── 제휴 동선 ──── */
+  /* 캠·현재 기온 요약 바로 옆에 두는 여행 노트(숙소·액티비티·투어·티켓) */
+  function renderTrip(c) {
+    var el = $('#modal-trip');
+    if (!el) return;
     var a = c.aff;
+    el.innerHTML =
+      '<div class="trip-note">' +
+        '<p class="trip-head"><b>' + esc(c.name) + ' 여행 동선</b><span>숙소 → 액티비티 → 투어 · 티켓</span></p>' +
+        '<ul class="trip-list">' +
+          '<li><span class="trip-tag">숙소</span><a href="https://3ha.in/r/' + esc(a.hotel) + '" target="_blank" rel="sponsored noopener">' +
+            '<b>' + esc(c.name) + ' 호텔 최저가 비교</b><small>아고다 · 날짜별 요금과 후기</small></a></li>' +
+          '<li><span class="trip-tag">액티비티</span><a href="https://3ha.in/r/' + esc(a.act) + '" target="_blank" rel="sponsored noopener">' +
+            '<b>' + esc(a.actName) + '</b><small>클룩 · ' + esc(a.actDesc) + '</small></a></li>' +
+          '<li><span class="trip-tag">투어·티켓</span><a href="https://myrealt.rip/' + esc(a.mrt) + '" target="_blank" rel="sponsored noopener">' +
+            '<b>' + esc(a.mrtName) + '</b><small>마이리얼트립 · ' + esc(a.mrtDesc) + '</small></a></li>' +
+        '</ul>' +
+        '<p class="trip-fine">아고다 · 클룩 · 마이리얼트립 제휴 링크입니다. 예약과 결제는 각 사이트에서 이뤄지고 결제 금액은 달라지지 않습니다.</p>' +
+      '</div>';
+  }
+
+  /* 모달 맨 아래는 고지와 전체 페이지 링크만 남긴다 */
+  function renderAffiliate(c) {
     $('#modal-book').innerHTML =
-      '<div class="book-grid">' +
-        '<a class="book-card" href="https://3ha.in/r/' + esc(a.hotel) + '" target="_blank" rel="sponsored noopener">' +
-          '<span class="book-tag">숙소</span><b>' + esc(c.name) + ' 호텔 최저가 비교</b><span>아고다에서 날짜별 요금과 후기를 함께 봅니다.</span></a>' +
-        '<a class="book-card" href="https://3ha.in/r/' + esc(a.act) + '" target="_blank" rel="sponsored noopener">' +
-          '<span class="book-tag">액티비티</span><b>' + esc(a.actName) + '</b><span>' + esc(a.actDesc) + '</span></a>' +
-        '<a class="book-card" href="https://myrealt.rip/' + esc(a.mrt) + '" target="_blank" rel="sponsored noopener">' +
-          '<span class="book-tag">투어·티켓</span><b>' + esc(a.mrtName) + '</b><span>' + esc(a.mrtDesc) + '</span></a>' +
-      '</div>' +
-      '<div class="gear"><p id="modal-gear-text">준비물을 찾아보세요.</p>' +
-        '<a id="modal-gear-link" href="https://www.coupang.com/np/search?q=' + encodeURIComponent(c.name) + '" target="_blank" rel="sponsored nofollow noopener">쿠팡 검색 ↗</a></div>' +
       '<p class="disclosure">이 페이지에는 제휴 마케팅 활동의 일환으로 수수료를 제공받는 링크가 포함되어 있습니다. ' +
         '숙소·투어 예약과 결제는 아고다·클룩·마이리얼트립에서 이뤄지며, 이 포스팅은 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다. 결제 금액은 달라지지 않습니다.</p>' +
       '<div class="modal-more"><a href="/city/' + esc(c.slug) + '.html">' + esc(c.name) + ' 라이브 캠·날씨 페이지 전체 보기 →</a>' +

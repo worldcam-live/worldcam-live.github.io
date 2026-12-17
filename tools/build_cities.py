@@ -526,8 +526,10 @@ FOOT = """<footer class="foot">
     <p class="foot-links">
       <a href="/">전체 캠</a> <span aria-hidden="true">·</span>
       <a href="/city/">도시 20곳</a> <span aria-hidden="true">·</span>
-      <a href="/#terms">이용약관 · 영상 권리</a> <span aria-hidden="true">·</span>
-      <a href="mailto:wojin826@naver.com">wojin826@naver.com</a>
+      <a href="/about/">소개</a> <span aria-hidden="true">·</span>
+      <a href="/privacy/">개인정보처리방침</a> <span aria-hidden="true">·</span>
+      <a href="/terms/">이용약관 · 영상 권리</a> <span aria-hidden="true">·</span>
+      <a href="/contact/">문의 · 제보</a>
     </p>
     <p class="foot-note">영상의 저작권은 각 제공기관·채널에 있습니다. 본 사이트는 영상을 저장하거나 재배포하지 않습니다. 권리자 요청 시 즉시 목록에서 내립니다.</p>
   </div>
@@ -859,6 +861,9 @@ def build_sitemap():
             f"  <url><loc>{BASE}/city/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"]
     for c in CITIES:
         urls.append(f"  <url><loc>{BASE}/city/{c['slug']}.html</loc><lastmod>{TODAY}</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>")
+    # 신뢰 페이지 4종(소개·개인정보처리방침·이용약관·문의) — tools/build_trust_pages.py
+    for p in ("about", "privacy", "terms", "contact"):
+        urls.append(f"  <url><loc>{BASE}/{p}/</loc><lastmod>{TODAY}</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "\n".join(urls) + "\n</urlset>\n")

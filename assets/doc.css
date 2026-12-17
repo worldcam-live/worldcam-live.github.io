@@ -1,0 +1,83 @@
+/* 날씨노트 — 소개·개인정보처리방침·이용약관·문의 문서 페이지
+ * notebook.css(웜 베이지 종이 톤)를 먼저 불러오고 이 파일에서 문서 레이아웃만 덧붙인다.
+ */
+
+.doc-pill{
+  display:flex;align-items:center;gap:8px;background:var(--dark);color:#f7f3e9;
+  border-radius:999px;padding:9px 15px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  white-space:nowrap;margin-left:8px;
+}
+.doc-pill b{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+
+.doc-main{padding:22px 0 0}
+.doc-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.doc-crumbs a{color:var(--ink-2)}
+.doc-crumbs a:hover{color:var(--orange)}
+.doc-crumbs b{color:var(--ink);font-weight:700}
+
+.doc-head{margin:26px 0 0;padding:0 0 30px;border-bottom:1px solid var(--line-2)}
+.doc-head .eyebrow{margin:0 0 16px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+.doc-head h1{margin:0;font-size:clamp(38px,6.4vw,76px);line-height:.94;letter-spacing:-.055em;font-weight:900}
+.doc-head h1 .line{display:block}
+.doc-head h1 .dot{color:var(--orange)}
+.doc-lead{margin:22px 0 0;font-size:clamp(14px,1.5vw,17px);line-height:1.8;color:var(--ink-2);max-width:64ch;font-weight:500}
+.doc-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:24px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.doc-meta b{color:var(--ink-2);font-weight:700}
+
+.doc-toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+.doc-toc a{display:inline-block;font-size:12.5px;font-weight:700;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;letter-spacing:-.01em}
+.doc-toc a:hover{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+
+.doc-body{margin:8px 0 0;max-width:80ch}
+.doc-body section{padding:34px 0 0;margin:34px 0 0;border-top:1px solid var(--line)}
+.doc-body section:first-child{border-top:0;margin-top:0;padding-top:30px}
+.doc-body h2{margin:0 0 14px;font-size:clamp(21px,2.6vw,29px);line-height:1.2;letter-spacing:-.04em;font-weight:900}
+.doc-body h2 .num{display:block;margin:0 0 7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:400}
+.doc-body h3{margin:24px 0 8px;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.4}
+.doc-body p{margin:0 0 12px;font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.doc-body p:last-child{margin-bottom:0}
+.doc-body strong{color:var(--ink);font-weight:800}
+.doc-body ul,.doc-body ol{margin:0 0 14px;padding-left:20px;font-size:14.5px;line-height:1.85;color:var(--ink-2)}
+.doc-body li{margin:0 0 7px}
+.doc-body li::marker{color:var(--orange)}
+.doc-body a{color:#b32f00;text-decoration:underline;text-underline-offset:3px}
+.doc-body a:hover{color:var(--orange)}
+.doc-body .fine{margin:16px 0 0;font-family:var(--mono);font-size:11px;line-height:1.7;color:var(--ink-3)}
+
+.doc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 0}
+.doc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px 20px}
+.doc-card h3{margin:0 0 8px;font-size:15px}
+.doc-card p{margin:0;font-size:13px;line-height:1.75}
+.doc-card .tag{display:inline-block;margin:0 0 10px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#b32f00;background:rgba(251,73,0,.12);border-radius:6px;padding:3px 8px}
+
+.doc-callout{margin:18px 0 0;padding:18px 20px;border-radius:var(--r-md);border:1px solid rgba(251,73,0,.28);background:rgba(251,73,0,.07)}
+.doc-callout p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.doc-callout p+p{margin-top:8px}
+
+.doc-cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+.doc-btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 22px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;border:1px solid var(--line-2);transition:.16s ease}
+.doc-btn:hover{background:rgba(22,19,14,.05)}
+.doc-btn--solid{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 16px 30px -18px rgba(251,73,0,.85)}
+.doc-btn--solid:hover{background:#e54200;border-color:#e54200}
+
+.doc-footnote{margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--line-2);font-size:12px;line-height:1.8;color:var(--ink-3);max-width:80ch}
+
+/* 방침·약관 조항 표 */
+.doc-table{width:100%;border-collapse:collapse;margin:16px 0 0;font-size:13.5px}
+.doc-table caption{caption-side:top;text-align:left;padding:0 0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.doc-table th,.doc-table td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.7}
+.doc-table thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400;border-top:0}
+.doc-table tbody th{font-weight:800;white-space:nowrap}
+
+@media (max-width:860px){
+  .nav-pill{flex-wrap:wrap;border-radius:22px;padding:12px 14px;gap:10px 14px}
+  .nav-links{order:3;width:100%;margin:0;overflow-x:auto;padding-bottom:2px}
+  .nav-links a{padding:6px 10px;font-size:12.5px}
+  .doc-pill{margin-left:auto}
+}
+@media (max-width:620px){
+  .doc-head h1{font-size:clamp(34px,10vw,52px)}
+  .doc-body p,.doc-body ul,.doc-body ol{font-size:14px;line-height:1.82}
+  .doc-table th,.doc-table td{padding:9px 8px;font-size:12.5px}
+  .doc-table tbody th{white-space:normal}
+}
