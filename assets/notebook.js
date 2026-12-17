@@ -174,7 +174,7 @@
   function renderHead(c) {
     $('#modal-head').innerHTML =
       '<span class="flag" aria-hidden="true">' + esc(c.flag) + '</span>' +
-      '<div><h2>' + esc(c.name) + '<small>' + esc(c.en) + ' · ' + esc(c.country) + ' ' + esc(c.area) + '</small></h2></div>' +
+      '<div><h2 id="modal-title">' + esc(c.name) + '<small>' + esc(c.en) + ' · ' + esc(c.country) + ' ' + esc(c.area) + '</small></h2></div>' +
       '<button type="button" class="modal-close" id="modal-close" aria-label="상세 닫기">✕</button>';
     var btn = $('#modal-close');
     if (btn) btn.addEventListener('click', closeModal);
@@ -212,6 +212,10 @@
     var frame = $('#cam-frame');
     var meta = $('#cam-meta');
     if (!frame) return;
+    var poster = (current && current.cardThumb) || '';
+    frame.style.background = poster
+      ? 'linear-gradient(180deg,rgba(10,8,6,.15),rgba(10,8,6,.45)), url("' + poster + '") center/cover no-repeat #0d0a08'
+      : '#0d0a08';
     if (cam.mode === 'external') {
       frame.innerHTML = '<div class="cam-fallback"><b>' + esc(cam.name) + '</b><br>' +
         '이 캠은 제공기관이 임베드를 막아 두어 공식 페이지에서 직접 확인합니다.<br><br>' +
