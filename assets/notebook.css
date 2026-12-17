@@ -266,7 +266,7 @@ button{font:inherit;color:inherit}
 .city-card:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .city-card[hidden]{display:none !important}
 .cc-media{position:relative;aspect-ratio:16/10;background:linear-gradient(170deg,#5b4a3c,#1e1813)}
-.cc-media img{width:100%;height:100%;object-fit:cover;opacity:.95}
+.cc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.95}
 .cc-media .sky{position:absolute;inset:0;background:var(--sky,linear-gradient(170deg,#8a7f6b,#241c16))}
 .cc-media .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.3),rgba(10,8,6,.02) 40%,rgba(10,8,6,.6))}
 .cc-top{position:absolute;inset:11px 11px auto 11px;display:flex;justify-content:space-between;gap:8px}
